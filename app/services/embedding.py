@@ -1,14 +1,12 @@
 from typing import List
 import numpy as np
-from google import genai
+from app.deps import gemini_client
 from app.settings import settings
-
-_client = genai.Client()
 
 
 class EmbeddingService:
     def __init__(self):
-        self.client = _client
+        self.client = gemini_client
         self.model = settings.EMBED_MODEL
         self.dim = settings.EMBED_OUTPUT_DIM
 

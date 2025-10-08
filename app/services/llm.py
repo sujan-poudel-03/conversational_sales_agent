@@ -1,13 +1,11 @@
 from typing import Dict, List, Tuple
-from google import genai
+from app.deps import gemini_client
 from app.settings import settings
-
-_client = genai.Client()
 
 
 class LLMService:
     def __init__(self):
-        self.client = _client
+        self.client = gemini_client
         self.model = settings.LLM_MODEL
 
     def classify_intent(self, message: str) -> Tuple[str, float]:

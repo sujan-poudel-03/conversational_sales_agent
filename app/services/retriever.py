@@ -1,5 +1,5 @@
 from typing import List
-from app.deps import pinecone_index
+from app.deps import get_pinecone_index
 from app.services.embedding import EmbeddingService
 from app.services.llm import LLMService
 
@@ -14,6 +14,7 @@ class Retriever:
         return f"org_{self.ctx['org_id']}__branch_{self.ctx['branch_id']}"
 
     def answer(self, query: str) -> str:
+        pinecone_index = get_pinecone_index()
         qv = self.embed.embed([query])[0]
         res = pinecone_index.query(
             vector=qv,

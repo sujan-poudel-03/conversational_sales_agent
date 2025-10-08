@@ -1,6 +1,6 @@
 import hashlib
 import time
-from app.deps import pinecone_index
+from app.deps import get_pinecone_index
 
 
 class StorageService:
@@ -11,6 +11,7 @@ class StorageService:
         return f"org_{self.ctx['org_id']}__branch_{self.ctx['branch_id']}"
 
     def upsert(self, chunks, vecs, doc_meta: dict):
+        pinecone_index = get_pinecone_index()
         h = hashlib.sha1((doc_meta.get("path", "") + str(time.time())).encode()).hexdigest()[:12]
         ids = [f"doc_{h}_chunk_{i}" for i in range(len(chunks))]
         meta_common = {
